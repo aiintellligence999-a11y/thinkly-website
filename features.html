@@ -2,328 +2,78 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#05070d">
-
-  <title>THINKLY Features — Your Second Brain</title>
-  <meta name="description" content="Explore THINKLY features: personal notes, favorites and a simple digital workspace for organizing your thoughts.">
-
-  <link rel="icon" type="image/png" href="./assets/icon.png">
-
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      font-family: Arial, sans-serif;
-      background: #05070d;
-      color: #f4f7ff;
-      line-height: 1.7;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    .container {
-      width: min(1100px, 90%);
-      margin: auto;
-    }
-
-    nav {
-      padding: 20px 0;
-      border-bottom: 1px solid #17233a;
-      background: #070b14;
-    }
-
-    .nav-content {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 20px;
-    }
-
-    .logo {
-      font-size: 25px;
-      font-weight: 800;
-      letter-spacing: 2px;
-    }
-
-    .logo span { color: #3985ff; }
-
-    .nav-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 24px;
-      color: #aab6cc;
-      font-size: 14px;
-    }
-
-    .nav-links a:hover,
-    footer a:hover {
-      color: #58a0ff;
-    }
-
-    .hero {
-      text-align: center;
-      padding: 100px 0 75px;
-      background: radial-gradient(ellipse at top, #102b58 0%, #05070d 65%);
-    }
-
-    .tag {
-      display: inline-block;
-      padding: 7px 15px;
-      border: 1px solid #2456a0;
-      border-radius: 30px;
-      color: #79b1ff;
-      font-size: 12px;
-      letter-spacing: 1px;
-      margin-bottom: 22px;
-    }
-
-    h1 {
-      font-size: clamp(38px, 7vw, 68px);
-      line-height: 1.12;
-      margin-bottom: 22px;
-    }
-
-    h1 span { color: #4b91ff; }
-
-    .hero p {
-      max-width: 650px;
-      margin: auto;
-      color: #aab6cc;
-      font-size: 17px;
-    }
-
-    .section { padding: 75px 0; }
-
-    .section-heading {
-      text-align: center;
-      margin-bottom: 45px;
-    }
-
-    .section-heading h2 {
-      font-size: 34px;
-      margin-bottom: 12px;
-    }
-
-    .section-heading p { color: #9baac2; }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
-    }
-
-    .feature {
-      background: linear-gradient(145deg, #101a2d, #090e19);
-      border: 1px solid #1c3152;
-      border-radius: 18px;
-      padding: 28px;
-      transition: .25s;
-    }
-
-    .feature:hover {
-      transform: translateY(-5px);
-      border-color: #438cff;
-      box-shadow: 0 12px 35px #1766ff18;
-    }
-
-    .feature-icon {
-      width: 52px;
-      height: 52px;
-      display: grid;
-      place-items: center;
-      border-radius: 14px;
-      background: #16366b;
-      font-size: 24px;
-      margin-bottom: 20px;
-    }
-
-    .feature h3 {
-      font-size: 19px;
-      margin-bottom: 10px;
-    }
-
-    .feature p {
-      color: #a6b2c7;
-      font-size: 14px;
-    }
-
-    .highlight {
-      background: linear-gradient(120deg, #102957, #0b1425);
-      border: 1px solid #285ca8;
-      border-radius: 24px;
-      padding: 45px;
-      text-align: center;
-    }
-
-    .highlight h2 {
-      font-size: 32px;
-      margin-bottom: 15px;
-    }
-
-    .highlight p {
-      color: #c0cce0;
-      max-width: 650px;
-      margin: auto;
-    }
-
-    .note {
-      color: #8998b1;
-      font-size: 13px;
-      margin-top: 22px;
-      text-align: center;
-    }
-
-    footer {
-      border-top: 1px solid #19253a;
-      padding: 30px 0;
-      text-align: center;
-      color: #8998b1;
-      font-size: 13px;
-    }
-
-    footer a {
-      color: #75aaff;
-      margin: 0 8px;
-    }
-
-    @media (max-width: 750px) {
-      .grid { grid-template-columns: 1fr; }
-
-      .nav-content {
-        flex-direction: column;
-      }
-
-      .nav-links {
-        justify-content: center;
-        gap: 15px;
-      }
-
-      .hero { padding: 75px 0 55px; }
-
-      .highlight { padding: 30px 20px; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#05070d">
+<title>THINKLY Features — Your Second Brain</title>
+<meta name="description" content="Explore THINKLY personal notes, favorite notes and its simple digital workspace.">
+<link rel="icon" href="/thinkly-website/assets/icon.png">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#05070d;color:#f5f7ff;font-family:Arial,sans-serif;line-height:1.7}
+a{color:inherit;text-decoration:none}
+.container{width:min(1100px,90%);margin:auto}
+nav{padding:20px 0;background:#080c16;border-bottom:1px solid #1b2a45}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:20px}
+.logo{font-size:26px;font-weight:900;letter-spacing:2px}
+.logo span{color:#438cff}
+.links{display:flex;gap:20px;flex-wrap:wrap;color:#aab8d0;font-size:14px}
+.links a:hover,footer a:hover{color:#65a4ff}
+.hero{text-align:center;padding:90px 0;background:radial-gradient(ellipse at top,#153d78,#05070d 70%)}
+h1{font-size:clamp(38px,7vw,65px);line-height:1.15}
+h1 span{color:#4d94ff}
+.hero p{max-width:650px;margin:20px auto;color:#b1bfd5}
+.section{padding:75px 0}
+.heading{text-align:center;margin-bottom:40px}
+.heading h2{font-size:34px}
+.heading p{color:#9baac2}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{padding:28px;background:linear-gradient(145deg,#101a2d,#090e19);border:1px solid #203b61;border-radius:18px}
+.card h3{margin:12px 0}
+.card p{color:#a6b5cc;font-size:14px}
+.icon{font-size:30px}
+.note{text-align:center;color:#91a2bb;font-size:13px;margin-top:25px}
+footer{text-align:center;padding:30px;border-top:1px solid #1b2a45;color:#8798b2;font-size:13px}
+@media(max-width:750px){.nav{flex-direction:column}.links{justify-content:center;gap:14px}.grid{grid-template-columns:1fr}.hero{padding:70px 0}}
+</style>
 </head>
-
 <body>
-
-  <nav>
-    <div class="container nav-content">
-      <a class="logo" href="./">THINK<span>LY</span></a>
-
-      <div class="nav-links">
-        <a href="./">Home</a>
-        <a href="./about.html">About</a>
-        <a href="./features.html">Features</a>
-        <a href="./privacy.html">Privacy</a>
-        <a href="./terms.html">Terms</a>
-      </div>
-    </div>
-  </nav>
-
-  <header class="hero">
-    <div class="container">
-      <span class="tag">EXPLORE THINKLY</span>
-      <h1>Your thoughts.<br><span>One organized space.</span></h1>
-      <p>
-        THINKLY is designed to help you capture ideas,
-        keep important notes and organize your personal thoughts
-        in a simple digital workspace.
-      </p>
-    </div>
-  </header>
-
-  <main>
-    <section class="section">
-      <div class="container">
-
-        <div class="section-heading">
-          <h2>Features that keep things simple</h2>
-          <p>A focused workspace for your everyday thoughts.</p>
-        </div>
-
-        <div class="grid">
-
-          <article class="feature">
-            <div class="feature-icon">📝</div>
-            <h3>Personal Notes</h3>
-            <p>Capture your ideas, reminders and important information in your personal notes space.</p>
-          </article>
-
-          <article class="feature">
-            <div class="feature-icon">⭐</div>
-            <h3>Favorite Notes</h3>
-            <p>Mark important notes as favorites so you can find them more easily.</p>
-          </article>
-
-          <article class="feature">
-            <div class="feature-icon">📂</div>
-            <h3>Simple Organization</h3>
-            <p>Keep your thoughts together in one convenient digital workspace.</p>
-          </article>
-
-          <article class="feature">
-            <div class="feature-icon">💾</div>
-            <h3>Local Storage</h3>
-            <p>Your notes are stored locally on your device. Cloud synchronization is not currently available.</p>
-          </article>
-
-          <article class="feature">
-            <div class="feature-icon">🌙</div>
-            <h3>Dark Experience</h3>
-            <p>Enjoy an AMOLED-inspired black interface with royal blue accents.</p>
-          </article>
-
-          <article class="feature">
-            <div class="feature-icon">✨</div>
-            <h3>Built-in Helper</h3>
-            <p>THINKLY includes a basic built-in helper with limited functionality. It is not a generative AI assistant.</p>
-          </article>
-
-        </div>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="container">
-        <div class="highlight">
-          <h2>Your Second Brain starts here.</h2>
-          <p>
-            Give your ideas a place to live. THINKLY brings
-            your personal notes into one simple digital space.
-          </p>
-        </div>
-
-        <p class="note">
-          Cloud sync, online accounts and paid subscriptions
-          are not currently available.
-        </p>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="container">
-      <p>© 2026 THINKLY. All rights reserved.</p>
-      <p style="margin-top: 10px;">
-        <a href="./">Home</a>
-        <a href="./about.html">About</a>
-        <a href="./privacy.html">Privacy</a>
-        <a href="./terms.html">Terms</a>
-      </p>
-    </div>
-  </footer>
-
+<nav><div class="container nav">
+<a class="logo" href="/thinkly-website/">THINK<span>LY</span></a>
+<div class="links">
+<a href="/thinkly-website/">Home</a>
+<a href="/thinkly-website/about.html">About</a>
+<a href="/thinkly-website/features.html">Features</a>
+<a href="/thinkly-website/privacy.html">Privacy</a>
+<a href="/thinkly-website/terms.html">Terms</a>
+</div>
+</div></nav>
+<header class="hero">
+<div class="container">
+<h1>Explore <span>THINKLY</span></h1>
+<p>Your ideas deserve one organized digital space.</p>
+</div>
+</header>
+<main class="section">
+<div class="container">
+<div class="heading">
+<h2>Features that keep things simple</h2>
+<p>A focused workspace for everyday thoughts.</p>
+</div>
+<div class="grid">
+<article class="card"><div class="icon">📝</div><h3>Personal Notes</h3><p>Capture ideas, reminders and important information in your personal notes space.</p></article>
+<article class="card"><div class="icon">⭐</div><h3>Favorite Notes</h3><p>Mark important notes as favorites so you can find them more easily.</p></article>
+<article class="card"><div class="icon">📂</div><h3>Simple Organization</h3><p>Keep your thoughts together in one convenient digital workspace.</p></article>
+<article class="card"><div class="icon">💾</div><h3>Local Storage</h3><p>Your notes are stored locally on your device. Cloud synchronization is not currently available.</p></article>
+<article class="card"><div class="icon">🌙</div><h3>Dark Experience</h3><p>Enjoy an AMOLED-inspired black interface with blue accents.</p></article>
+<article class="card"><div class="icon">✨</div><h3>Built-in Helper</h3><p>A basic built-in helper with limited functionality, not a generative AI assistant.</p></article>
+</div>
+<p class="note">Cloud sync, online accounts and paid subscriptions are not currently available.</p>
+</div>
+</main>
+<footer>
+<p>© 2026 THINKLY. All rights reserved.</p>
+<p style="margin-top:12px"><a href="/thinkly-website/">Home</a> · <a href="/thinkly-website/about.html">About</a> · <a href="/thinkly-website/privacy.html">Privacy</a> · <a href="/thinkly-website/terms.html">Terms</a></p>
+</footer>
 </body>
 </html>
