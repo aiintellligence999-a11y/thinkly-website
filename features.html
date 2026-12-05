@@ -4,12 +4,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <title>THINKLY Features — Your Second Brain</title>
-  <meta name="description" content="Explore THINKLY features: capture personal notes, save favorites and organize your thoughts in one simple workspace.">
   <meta name="theme-color" content="#05070d">
 
-  <link rel="icon" type="image/png" href="assets/icon.png">
+  <title>THINKLY Features — Your Second Brain</title>
+  <meta name="description" content="Explore THINKLY features: personal notes, favorites and a simple digital workspace for organizing your thoughts.">
+
+  <link rel="icon" type="image/png" href="./assets/icon.png">
 
   <style>
     * {
@@ -18,9 +18,7 @@
       box-sizing: border-box;
     }
 
-    html {
-      scroll-behavior: smooth;
-    }
+    html { scroll-behavior: smooth; }
 
     body {
       font-family: Arial, sans-serif;
@@ -56,29 +54,27 @@
       font-size: 25px;
       font-weight: 800;
       letter-spacing: 2px;
-      color: #fff;
     }
 
-    .logo span {
-      color: #3985ff;
-    }
+    .logo span { color: #3985ff; }
 
     .nav-links {
       display: flex;
+      flex-wrap: wrap;
       gap: 24px;
       color: #aab6cc;
       font-size: 14px;
     }
 
-    .nav-links a:hover {
+    .nav-links a:hover,
+    footer a:hover {
       color: #58a0ff;
     }
 
     .hero {
       text-align: center;
       padding: 100px 0 75px;
-      background:
-        radial-gradient(ellipse at top, #102b58 0%, #05070d 65%);
+      background: radial-gradient(ellipse at top, #102b58 0%, #05070d 65%);
     }
 
     .tag {
@@ -98,9 +94,7 @@
       margin-bottom: 22px;
     }
 
-    h1 span {
-      color: #4b91ff;
-    }
+    h1 span { color: #4b91ff; }
 
     .hero p {
       max-width: 650px;
@@ -109,9 +103,7 @@
       font-size: 17px;
     }
 
-    .section {
-      padding: 75px 0;
-    }
+    .section { padding: 75px 0; }
 
     .section-heading {
       text-align: center;
@@ -123,9 +115,7 @@
       margin-bottom: 12px;
     }
 
-    .section-heading p {
-      color: #9baac2;
-    }
+    .section-heading p { color: #9baac2; }
 
     .grid {
       display: grid;
@@ -138,7 +128,7 @@
       border: 1px solid #1c3152;
       border-radius: 18px;
       padding: 28px;
-      transition: 0.25s;
+      transition: .25s;
     }
 
     .feature:hover {
@@ -208,27 +198,20 @@
     }
 
     @media (max-width: 750px) {
-      .grid {
-        grid-template-columns: 1fr;
-      }
+      .grid { grid-template-columns: 1fr; }
 
       .nav-content {
         flex-direction: column;
       }
 
       .nav-links {
-        flex-wrap: wrap;
         justify-content: center;
         gap: 15px;
       }
 
-      .hero {
-        padding: 75px 0 55px;
-      }
+      .hero { padding: 75px 0 55px; }
 
-      .highlight {
-        padding: 30px 20px;
-      }
+      .highlight { padding: 30px 20px; }
     }
   </style>
 </head>
@@ -237,14 +220,14 @@
 
   <nav>
     <div class="container nav-content">
-      <a class="logo" href="index.html">THINK<span>LY</span></a>
+      <a class="logo" href="./">THINK<span>LY</span></a>
 
       <div class="nav-links">
-        <a href="index.html">Home</a>
-        <a href="about.html">About</a>
-        <a href="features.html">Features</a>
-        <a href="privacy.html">Privacy</a>
-        <a href="terms.html">Terms</a>
+        <a href="./">Home</a>
+        <a href="./about.html">About</a>
+        <a href="./features.html">Features</a>
+        <a href="./privacy.html">Privacy</a>
+        <a href="./terms.html">Terms</a>
       </div>
     </div>
   </nav>
@@ -275,56 +258,37 @@
           <article class="feature">
             <div class="feature-icon">📝</div>
             <h3>Personal Notes</h3>
-            <p>
-              Capture your ideas, reminders and important information
-              in your own personal notes space.
-            </p>
+            <p>Capture your ideas, reminders and important information in your personal notes space.</p>
           </article>
 
           <article class="feature">
             <div class="feature-icon">⭐</div>
             <h3>Favorite Notes</h3>
-            <p>
-              Mark important notes as favorites so you can
-              find the information you value more easily.
-            </p>
+            <p>Mark important notes as favorites so you can find them more easily.</p>
           </article>
 
           <article class="feature">
             <div class="feature-icon">📂</div>
             <h3>Simple Organization</h3>
-            <p>
-              Keep your thoughts together in one workspace
-              instead of scattering them across different places.
-            </p>
+            <p>Keep your thoughts together in one convenient digital workspace.</p>
           </article>
 
           <article class="feature">
             <div class="feature-icon">💾</div>
             <h3>Local Storage</h3>
-            <p>
-              Your notes are stored locally on your device.
-              The current version does not provide cloud synchronization.
-            </p>
+            <p>Your notes are stored locally on your device. Cloud synchronization is not currently available.</p>
           </article>
 
           <article class="feature">
             <div class="feature-icon">🌙</div>
             <h3>Dark Experience</h3>
-            <p>
-              A dark visual design with an AMOLED-inspired
-              black background and blue accents.
-            </p>
+            <p>Enjoy an AMOLED-inspired black interface with royal blue accents.</p>
           </article>
 
           <article class="feature">
             <div class="feature-icon">✨</div>
             <h3>Built-in Helper</h3>
-            <p>
-              THINKLY includes a basic built-in helper.
-              Its current functionality is limited and it is not
-              a replacement for a generative AI assistant.
-            </p>
+            <p>THINKLY includes a basic built-in helper with limited functionality. It is not a generative AI assistant.</p>
           </article>
 
         </div>
@@ -342,7 +306,6 @@
         </div>
 
         <p class="note">
-          Feature availability may change as THINKLY develops.
           Cloud sync, online accounts and paid subscriptions
           are not currently available.
         </p>
@@ -354,14 +317,13 @@
     <div class="container">
       <p>© 2026 THINKLY. All rights reserved.</p>
       <p style="margin-top: 10px;">
-        <a href="index.html">Home</a>
-        <a href="about.html">About</a>
-        <a href="privacy.html">Privacy</a>
-        <a href="terms.html">Terms</a>
+        <a href="./">Home</a>
+        <a href="./about.html">About</a>
+        <a href="./privacy.html">Privacy</a>
+        <a href="./terms.html">Terms</a>
       </p>
     </div>
   </footer>
 
 </body>
 </html>
-
