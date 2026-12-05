@@ -1,131 +1,439 @@
+
 <!DOCTYPE html>
-<html>
-
+<html lang="en">
 <head>
-  <base href="/">
   <meta charset="UTF-8">
-  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
-  <meta name="description" content="">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#05070d">
 
-  <!-- Unconditional, and not part of the splash block below: this tag used to
-       arrive only because flutter_native_splash injected it. Without it a
-       mobile browser lays the page out at a 980px viewport and scales it
-       down, so the whole app renders tiny. -->
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>THINKLY — Your Second Brain</title>
+  <meta name="description" content="THINKLY helps you capture ideas, organize personal notes and keep important thoughts in one simple digital workspace.">
+  <meta name="robots" content="index, follow">
 
-  <!-- iOS meta tags & icons -->
-  <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black">
-  <meta name="apple-mobile-web-app-title" content="THINKLY">
-  <link rel="apple-touch-icon" href="icons/apple-touch-icon-192.png">
+  <link rel="icon" type="image/png" href="./assets/icon.png">
 
-  <!-- Favicon -->
-  <link rel="icon" type="image/png" href="favicon.png" />
-
-  <title>THINKLY</title>
-  <link rel="manifest" href="manifest.json">
-
-  <script>
-    // Reload when WebKit restores the page from the back/forward cache instead
-    // of resuming it. WebKit restores a Flutter app with its frame scheduling
-    // broken: input and script keep running, but scheduled frames never
-    // render, so the app silently freezes at its last painted state.
-    //
-    // In a packaged (Pyodide) app, Python state lives in the page and is lost
-    // on reload - but WebKit's alternative is an app frozen at its last
-    // painted frame, so a fresh start is still strictly better. Gated to
-    // WebKit (every browser on iOS, Safari on macOS) because other engines
-    // restore correctly and get to keep their state.
-    window.addEventListener('pageshow', (event) => {
-      if (event.persisted &&
-        navigator.vendor && navigator.vendor.startsWith('Apple')) {
-        window.location.reload();
-      }
-    });
-  </script>
-
-  <script>
-    var flet = {
-      pyodide: true,
-      noCdn: false,
-      webSocketEndpoint: "/ws",
-      entrypointBaseUrl: "/",
-      assetBase: "/",
-      routeUrlStrategy: "path",
-      // Only pinned when bundling. Left null, Flutter resolves CanvasKit from
-      // gstatic and the Noto fallback fonts from Google Fonts, and the build
-      // skips shipping local copies. A host serving its own runtime can assign
-      // these without also claiming a no-CDN build.
-      canvasKitBaseUrl: null,
-      // .mjs is required: python-worker.js is a module worker and loads
-      // the runtime via dynamic `import()`. Pyodide >= 0.29 also refuses
-      // to run in classic workers. Use the local copy that `flet build`
-      // drops into web/pyodide/ when --no-cdn is set; otherwise pull
-      // from jsdelivr so the build artifact can stay slim.
-      pyodideUrl: "https://cdn.jsdelivr.net/pyodide/v314.0.7/full/pyodide.mjs",
-      pythonModuleName: "notes",
-      webRenderer: "canvaskit",
-      // "assets/fonts/" is the bundled Noto Emoji; null pulls it from Google Fonts.
-      fontFallbackBaseUrl: null,
-      appPackageUrl: "assets/app/app.zip"
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
     }
 
-    flet.flutterAppLoaded = new Promise((resolve) => {
-      flet.flutterAppResolve = resolve;
-    });
-
-    flet.flutterAppLoaded.then((flutterApp) => {
-      console.log("Flutter app loaded");
-    });
-  </script>
-
-  <!-- fletAppConfig -->
-
-  <script src="python.js"></script>
-
-  <style id="splash-screen-style">
-    html {
-      height: 100%
-    }
+    html { scroll-behavior: smooth; }
 
     body {
-      margin: 0;
-      min-height: 100%;
-      background-color: #ffffff;
-      background-size: 100% 100%;
+      background: #05070d;
+      color: #f5f7ff;
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.7;
     }
 
-    .center {
-      margin: 0;
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      -ms-transform: translate(-50%, -50%);
-      transform: translate(-50%, -50%);
+    a {
+      color: inherit;
+      text-decoration: none;
     }
 
-    @media (prefers-color-scheme: dark) {
-      body {
-        background-color: #121212;
+    .container {
+      width: min(1120px, 90%);
+      margin: auto;
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: #080c16ee;
+      backdrop-filter: blur(15px);
+      border-bottom: 1px solid #1b2a45;
+    }
+
+    .nav-inner {
+      min-height: 76px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 25px;
+    }
+
+    .logo {
+      font-size: 27px;
+      font-weight: 900;
+      letter-spacing: 2px;
+    }
+
+    .logo span { color: #438cff; }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 25px;
+      color: #aab8d0;
+      font-size: 14px;
+    }
+
+    .nav-links a:hover { color: #5c9eff; }
+
+    .hero {
+      min-height: 620px;
+      display: flex;
+      align-items: center;
+      text-align: center;
+      background:
+        radial-gradient(ellipse at 50% 0%, #153d78 0%, #091326 38%, #05070d 75%);
+      padding: 100px 0;
+    }
+
+    .hero-content { max-width: 850px; margin: auto; }
+
+    .tag {
+      display: inline-block;
+      color: #83b6ff;
+      border: 1px solid #28589a;
+      background: #102448;
+      border-radius: 30px;
+      padding: 7px 17px;
+      font-size: 12px;
+      letter-spacing: 2px;
+      margin-bottom: 25px;
+    }
+
+    h1 {
+      font-size: clamp(42px, 8vw, 78px);
+      line-height: 1.08;
+      letter-spacing: -2px;
+      margin-bottom: 25px;
+    }
+
+    h1 span {
+      color: #4d94ff;
+    }
+
+    .hero p {
+      color: #b1bfd5;
+      max-width: 650px;
+      margin: auto;
+      font-size: 18px;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-top: 35px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 13px 25px;
+      border-radius: 9px;
+      font-weight: bold;
+      transition: .2s;
+    }
+
+    .btn-primary {
+      background: #347fff;
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: #1765ed;
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      border: 1px solid #355783;
+      color: #dce9ff;
+    }
+
+    .btn-secondary:hover { background: #122440; }
+
+    .section { padding: 90px 0; }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .section-title h2 {
+      font-size: clamp(29px, 5vw, 42px);
+      margin-bottom: 12px;
+    }
+
+    .section-title p { color: #98a9c3; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .card {
+      padding: 30px;
+      border: 1px solid #1d3150;
+      border-radius: 17px;
+      background: linear-gradient(145deg, #101b30, #090e19);
+      transition: .25s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      border-color: #438cff;
+    }
+
+    .card-icon {
+      font-size: 30px;
+      margin-bottom: 17px;
+    }
+
+    .card h3 {
+      font-size: 20px;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      font-size: 14px;
+      color: #a6b5cc;
+    }
+
+    .privacy-section {
+      background: linear-gradient(120deg, #0b1930, #080d18);
+      border-top: 1px solid #1b3153;
+      border-bottom: 1px solid #1b3153;
+    }
+
+    .privacy-content {
+      max-width: 760px;
+      margin: auto;
+      text-align: center;
+    }
+
+    .privacy-content h2 {
+      font-size: 35px;
+      margin-bottom: 18px;
+    }
+
+    .privacy-content p { color: #b1bfd5; }
+
+    .pricing {
+      max-width: 540px;
+      margin: auto;
+      text-align: center;
+      padding: 40px;
+      background: #0c1628;
+      border: 1px solid #28518a;
+      border-radius: 20px;
+    }
+
+    .pricing h3 {
+      font-size: 25px;
+      margin-bottom: 12px;
+    }
+
+    .price {
+      font-size: 40px;
+      font-weight: bold;
+      color: #70aaff;
+      margin: 15px 0;
+    }
+
+    .pricing p { color: #a6b5cc; }
+
+    .coming {
+      display: inline-block;
+      margin-top: 20px;
+      border: 1px solid #365b89;
+      border-radius: 30px;
+      padding: 6px 14px;
+      color: #8ebaff;
+      font-size: 12px;
+    }
+
+    footer {
+      padding: 40px 0;
+      border-top: 1px solid #1b2a45;
+      text-align: center;
+      color: #8798b2;
+      font-size: 13px;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin: 15px 0;
+    }
+
+    .footer-links a:hover { color: #69a5ff; }
+
+    @media (max-width: 760px) {
+      .nav-inner {
+        flex-direction: column;
+        padding: 15px 0;
       }
+
+      .nav-links {
+        justify-content: center;
+        gap: 15px;
+      }
+
+      .grid { grid-template-columns: 1fr; }
+
+      .hero {
+        min-height: auto;
+        padding: 85px 0;
+      }
+
+      .section { padding: 65px 0; }
+
+      .pricing { padding: 30px 20px; }
     }
   </style>
-  <script id="splash-screen-script">
-    function removeSplashFromWeb() {
-      document.getElementById("splash")?.remove();
-      document.getElementById("splash-branding")?.remove();
-      document.body.style.background = "transparent";
-    }
-  </script>
 </head>
 
 <body>
-  <picture id="splash">
-    <source srcset="splash/img/light-1x.png 1x, splash/img/light-2x.png 2x, splash/img/light-3x.png 3x, splash/img/light-4x.png 4x" media="(prefers-color-scheme: light)">
-    <source srcset="splash/img/dark-1x.png 1x, splash/img/dark-2x.png 2x, splash/img/dark-3x.png 3x, splash/img/dark-4x.png 4x" media="(prefers-color-scheme: dark)">
-    <img class="center" aria-hidden="true" src="splash/img/light-1x.png" alt="">
-  </picture>
-  <script src="flutter_bootstrap.js" async></script>
-</body>
 
+  <nav>
+    <div class="container nav-inner">
+      <a class="logo" href="./">THINK<span>LY</span></a>
+
+      <div class="nav-links">
+        <a href="./">Home</a>
+        <a href="./about.html">About</a>
+        <a href="./features.html">Features</a>
+        <a href="./privacy.html">Privacy</a>
+        <a href="./terms.html">Terms</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="container hero-content">
+      <span class="tag">WELCOME TO THINKLY</span>
+
+      <h1>Your mind.<br><span>Your ideas. One space.</span></h1>
+
+      <p>
+        Meet your digital thinking space.
+        Capture ideas, organize personal notes and keep
+        important thoughts together with THINKLY.
+      </p>
+
+      <div class="buttons">
+        <a href="./features.html" class="btn btn-primary">
+          Explore Features
+        </a>
+
+        <a href="./about.html" class="btn btn-secondary">
+          Discover THINKLY
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="section">
+      <div class="container">
+
+        <div class="section-title">
+          <h2>A simpler way to organize thoughts.</h2>
+          <p>Designed for ideas, notes and everyday thinking.</p>
+        </div>
+
+        <div class="grid">
+
+          <article class="card">
+            <div class="card-icon">📝</div>
+            <h3>Capture Ideas</h3>
+            <p>
+              Save personal notes, reminders and ideas
+              in one convenient workspace.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">⭐</div>
+            <h3>Save Favorites</h3>
+            <p>
+              Mark important notes as favorites
+              and find them more easily.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">🌙</div>
+            <h3>Focused Experience</h3>
+            <p>
+              A clean dark interface with a black
+              background and royal blue accents.
+            </p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="section privacy-section">
+      <div class="container privacy-content">
+        <h2>Your notes stay on your device.</h2>
+        <p>
+          The current THINKLY app stores notes locally
+          on your device. Cloud synchronization and
+          online accounts are not currently available.
+        </p>
+
+        <div class="buttons">
+          <a href="./privacy.html" class="btn btn-secondary">
+            Read Privacy Policy
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+
+        <div class="section-title">
+          <h2>THINKLY Pro</h2>
+          <p>Learn about the planned premium experience.</p>
+        </div>
+
+        <div class="pricing">
+          <h3>Pro Plan</h3>
+          <div class="price">₹199/month</div>
+          <p>
+            A planned subscription concept.
+            Purchasing and payment features are not
+            currently available.
+          </p>
+          <span class="coming">COMING SOON</span>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="logo">THINK<span>LY</span></div>
+
+      <p>Your Second Brain.</p>
+
+      <div class="footer-links">
+        <a href="./">Home</a>
+        <a href="./about.html">About</a>
+        <a href="./features.html">Features</a>
+        <a href="./privacy.html">Privacy</a>
+        <a href="./terms.html">Terms</a>
+      </div>
+
+      <p>© 2026 THINKLY. All rights reserved.</p>
+    </div>
+  </footer>
+
+</body>
 </html>
